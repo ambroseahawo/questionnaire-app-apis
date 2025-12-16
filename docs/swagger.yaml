@@ -1,0 +1,13 @@
+openapi: 3.0.3
+info:
+  title: Showcase API
+  description: Sample
+  version: 1.0.0
+  contact:
+    name: API Support
+
+servers:
+  - url: http://localhost:3000/api/v1
+    description: Development server
+  - url: https://api.example.com/api/v1
+    description: Production server
