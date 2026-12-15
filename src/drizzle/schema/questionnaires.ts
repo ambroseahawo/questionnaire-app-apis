@@ -22,8 +22,8 @@ export const questionnaires = pgTable(
     uniqueIndex("questionnaires_slug_idx")
       .on(table.slug)
       .where(sql`${table.deletedAt} IS NULL`),
-    uniqueIndex("questionnaires_title_lower_idx")
-      .on(sql`lower(${table.title})`)
+    uniqueIndex("questionnaires_user_title_lower_idx")
+      .on(table.createdBy, sql`lower(${table.title})`)
       .where(sql`${table.deletedAt} IS NULL`),
   ],
 );
@@ -41,3 +41,6 @@ export const questionnairesRelations = relations(questionnaires, ({ one, many })
   }),
   questions: many(questions),
 }));
+
+export type Questionnaire = typeof questionnaires.$inferSelect;
+export type NewQuestionnaire = typeof questionnaires.$inferInsert;
